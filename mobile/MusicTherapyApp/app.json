@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Music Therapy",
+    "slug": "music-therapy-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#667eea"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.musictherapy.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#667eea"
+      },
+      "package": "com.musictherapy.app"
+    },
+    "plugins": [
+      "expo-audio",
+      "expo-font"
+    ]
+  }
+}

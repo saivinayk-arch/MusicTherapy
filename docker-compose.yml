@@ -1,0 +1,43 @@
+# One command to run database + API:   docker compose up --build
+# API:  http://localhost:${API_PORT:-8080}/docs      DB (host access): localhost:${DB_PORT:-3307}
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: music_therapy_db
+    ports:
+      - "${DB_PORT:-3307}:3306"   # 3307 so it doesn't clash with a local MySQL on 3306
+    volumes:
+      - mysql_data:/var/lib/mysql
+      # Run once, on first start of an empty volume (alphabetical order)
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/sample_data.sql:/docker-entrypoint-initdb.d/02-sample_data.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: ./backend/python-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MYSQL_HOST: db
+      MYSQL_PORT: "3306"
+      MYSQL_USER: root
+      MYSQL_PASSWORD: ""
+      MYSQL_DATABASE: music_therapy_db
+      DEBUG: "false"
+      # Optional: Spotify keys (music falls back to iTunes without them)
+      SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID:-}
+      SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET:-}
+    ports:
+      - "${API_PORT:-8080}:8080"
+
+volumes:
+  mysql_data:

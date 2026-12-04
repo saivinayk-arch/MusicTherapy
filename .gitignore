@@ -1,0 +1,23 @@
+# Secrets & local config (never commit)
+.env
+*.env.local
+.cache
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Node / Expo
+node_modules/
+.expo/
+dist/
+web-build/
+npm-debug.*
+yarn-error.log
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
